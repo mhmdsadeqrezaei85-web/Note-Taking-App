@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
 import NoteTypeBoxReducer from '../NoteTypeBox';
+import NotesSliceReducer from '../noteSlice';
 
 export const store = configureStore({
     reducer:{
-        typeBox:NoteTypeBoxReducer
+        typeBox:NoteTypeBoxReducer,
+        notes:NotesSliceReducer
     },
 })
 export type RootState = ReturnType<typeof store.getState>;

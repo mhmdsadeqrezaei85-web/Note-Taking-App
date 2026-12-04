@@ -13,10 +13,6 @@ const NoteTypeBox = createSlice({
             state.isOpen = !state.isOpen
         },
 
-        CloseTheBox:(state)=>{
-            state.isOpen = false
-        },
-
         SelectedOption:(state,action)=>{
             state.SelectOption = action.payload
             state.isOpen = false
@@ -24,5 +20,5 @@ const NoteTypeBox = createSlice({
     }
 })
 
-export const {OpenTheBox,CloseTheBox,SelectedOption} = NoteTypeBox.actions
+export const {OpenTheBox,SelectedOption} = NoteTypeBox.actions
 export default NoteTypeBox.reducer
