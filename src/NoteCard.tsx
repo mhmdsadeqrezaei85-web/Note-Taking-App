@@ -28,7 +28,13 @@ export const NoteCardComponent = ()=>{
         (state :RootState)=>state.notes.SelectedCategorie
     )
 
+    const SearchText = useSelector(
+        (state:RootState)=>state.notes.SearchText
+    )
+
     const FilterNotes = notes.filter(note =>{
+
+        const SearchNote = note.NoteTittle.toLowerCase().includes(SearchText.toLowerCase())
         if(SelectedCategorie === "All Notes"){
             return true
         }
@@ -51,7 +57,7 @@ export const NoteCardComponent = ()=>{
             {/* <span className="mt-3 inline-block text-sm text-blue-500">
                 {note.NoteCategori}
             </span> */}
-            <button onClick={()=>dispatch(DelNote)} className="mt-auto bg-black text-white rounded-2xl">DELET</button>
+            <button onClick={()=>dispatch(DelNote(note.NoteId))} className="mt-auto bg-black text-white rounded-2xl">DELET</button>
         </div>
     ))}
 </div>

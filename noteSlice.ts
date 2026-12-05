@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 
 export type Note = {
@@ -11,11 +11,13 @@ export type Note = {
 type NoteState = {
     notes : Note[]
     SelectedCategorie:string
+    SearchText:string
 }
 
 const initialState: NoteState = {
     notes: [],
-    SelectedCategorie:"All Notes"
+    SelectedCategorie:"All Notes",
+    SearchText:""
 };
 const NotesSlice = createSlice({
     name:"notes",
@@ -33,9 +35,12 @@ const NotesSlice = createSlice({
         },
         ChangeCategorie:(state,action)=>{
             state.SelectedCategorie = action.payload
+        },
+        SetSearchText:(state,action:PayloadAction<string>)=>{
+            state.SearchText = action.payload
         }
     }
 })
 
-export const {AddNote,DelNote,ChangeCategorie} = NotesSlice.actions 
+export const {AddNote,DelNote,ChangeCategorie,SetSearchText} = NotesSlice.actions 
 export default NotesSlice.reducer
