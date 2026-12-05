@@ -1,5 +1,6 @@
-import { useSelector} from "react-redux"
-import type { RootState } from './Store';
+import { useDispatch, useSelector} from "react-redux"
+import type { AppDispatch, RootState } from './Store';
+import { DelNote } from "../noteSlice";
 
 function NoteTypeColor(categori:string){
     switch(categori){
@@ -33,10 +34,11 @@ export const NoteCardComponent = ()=>{
         }
         return note.NoteCategori === SelectedCategorie
     })
+    const dispatch = useDispatch<AppDispatch>()
     return( 
-            <div className="grid grid-cols-6 gap-4 p-4">
+            <div className="grid grid-cols-6 gap-4 p-4 wrap-break-word">
     {FilterNotes.map((note) => (
-        <div key={note.NoteId} className="bg-white p-4 rounded-xl shadow w-60 h-90">
+        <div key={note.NoteId} className="flex flex-col bg-white p-4 rounded-xl shadow w-60 h-90">
         <div className={`h-4 ${NoteTypeColor(note.NoteCategori)}`}></div>
             <h2 className="text-lg font-bold">
                 {note.NoteTittle}
@@ -46,10 +48,10 @@ export const NoteCardComponent = ()=>{
                 {note.NoteExplanation}
             </p>
 
-            <span className="mt-3 inline-block text-sm text-blue-500">
+            {/* <span className="mt-3 inline-block text-sm text-blue-500">
                 {note.NoteCategori}
-            </span>
-            <button className="f">DELET</button>
+            </span> */}
+            <button onClick={()=>dispatch(DelNote)} className="mt-auto bg-black text-white rounded-2xl">DELET</button>
         </div>
     ))}
 </div>

@@ -43,7 +43,7 @@ function AddNoteform({ onClose }: Props) {
                 />
                 <textarea
                     value={explanation}
-                    maxLength={150}
+                    maxLength={120}
                     onChange={(e)=>setExplanation(e.target.value)}
                     className="bg-white mx-4 rounded-xl h-36 mt-4 p-2 resize-none wrap-break-word whitespace-pre-wrap"
                     placeholder="Explanations..."
