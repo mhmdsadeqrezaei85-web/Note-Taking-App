@@ -40,9 +40,9 @@ export const NoteCardComponent = ()=>{
     })
     const dispatch = useDispatch<AppDispatch>()
     return( 
-            <div className="grid grid-cols-6 gap-4 p-4 wrap-break-word">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 w-full">
     {FilterNotes.map((note) => (
-        <div key={note.NoteId} className="flex flex-col bg-white p-4 rounded-xl shadow w-60 h-90">
+        <div key={note.NoteId} className="flex flex-col bg-white p-4 rounded-xl shadow w-full min-w-0 min-h-72">
         <div className={`h-4 ${NoteTypeColor(note.NoteCategori)}`}></div>
             <h2 className="text-lg font-bold">
                 {note.NoteTittle}

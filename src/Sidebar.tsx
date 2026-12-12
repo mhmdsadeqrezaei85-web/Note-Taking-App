@@ -8,9 +8,9 @@ function Sidebar() {
     const dispatch = useDispatch<AppDispatch>()
     return (
         <Fragment>
-            <div className='h-1/2 flex  flex-col'>
-                <div className='flex items-center w-full  text-3xl justify-center text-center my-8'>notes</div>
-                <div className='flex items-center justify-center mt-4'>
+            <div className='w-full min-h-fit md:min-h-screen md:h-screen flex flex-col bg-gray-200 p-4 md:p-6'>
+                <div className='text-3xl text-center my-4 md:my-8'>notes</div>
+                <div className='flex flex-row md:flex-col gap-2 md:gap-4'>
 
                     <div className='flex flex-col cursor-default select-none gap-6 w-full'>
                         <div className='flex w-full h-12 items-center'>
